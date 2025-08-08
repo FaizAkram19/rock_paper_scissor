@@ -8,28 +8,18 @@ function getComputerChoice()
     else
         return "scissor"
 }
-function getHumanChoice()
-{
-    let choice=prompt("Enter 'rock', 'paper' or 'scissor':")
-    if(choice == null)
-        return null;
-    choice=choice.toLowerCase()
-    if(choice === "rock" || choice ==="paper" || choice ==="scissor")
-        return choice;
-    else
-        return getHumanChoice()
-}
-
-function playGame()
-{
     let humanScore=0;
     let computerScore=0;
+function playGame()
+{
         function playRound(humanChoice, computerChoice)
         {
-            if (humanChoice === null) {
-            console.log("Game cancelled.");
-            return;
-        }
+            if (humanChoice === null) 
+            {
+            return "Game cancelled.";
+            }
+           
+            
             if(humanChoice==computerChoice)
             {
                 return "It is a tie."
@@ -46,19 +36,88 @@ function playGame()
 
             }
         }
-    for(let i=0;i<5;i++)
+        const message=document.querySelector(".message")
+        function giveresult(mess)
+        {
+            message.textContent=mess;
+        }
+        const humann=document.querySelector(".human");
+        const comp=document.querySelector(".comp");
+
+    function displayScore()
     {
-        let a=getComputerChoice();
-        let b=getHumanChoice();
-        let c=playRound(b,a);
-        console.log(c);
+        humann.textContent="Your Score "+humanScore;
+        comp.textContent="Computer's Score "+computerScore;
+        
     }
-    if(humanScore>computerScore)
-        return "You won the whole thing";
-    else if(computerScore>humanScore)
-        return "you lost the bout";
-    else
-        return "its a tie";
+   const rock=document.querySelector(".Rock");
+   const paper=document.querySelector(".Paper");
+   const scissor=document.querySelector(".Scissor");
+      function dunzo()
+   {
+    if(humanScore>=5)
+    {
+        giveresult("Yay!! you won the bout.");
+        scissor.disabled= true;
+        rock.disabled=true;
+        paper.disabled=true;
+        playag.style.display='block';
+
+    }
+    else if(computerScore>=5)
+    {
+        giveresult("Alas, You lost the bout");
+        scissor.disabled= true;
+        rock.disabled=true;
+        paper.disabled=true;
+        playag.style.display='block';
+    }
+   }
+   rock.addEventListener("click",()=>{
+    let a="rock";
+    let b=getComputerChoice();
+    let mess=playRound(a,b);
+    displayScore();
+    giveresult(mess);
+    dunzo();
+
+
+   });
+   scissor.addEventListener("click",()=>{
+    let a="scissor";
+    let b=getComputerChoice();
+    let mess=playRound(a,b);
+    displayScore();
+    giveresult(mess);
+    dunzo();
+
+
+   });
+
+   paper.addEventListener("click",()=>{
+    let a="paper";
+    let b=getComputerChoice();
+    let mess=playRound(a,b);
+    displayScore();
+    giveresult(mess);
+    dunzo();
+    
+
+
+   });
+   const playag=document.querySelector(".play");
+   playag.addEventListener("click",()=>{
+    humanScore=0;
+    computerScore=0;
+    message.textContent="";
+    rock.disabled=false;
+    paper.disabled=false;
+    scissor.disabled=false;
+    displayScore();
+    playag.style.display='none';
+   })
+   
+
 
 }
-console.log(playGame());
+playGame();
